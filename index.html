@@ -1424,7 +1424,7 @@
         bar.style.left = `${Math.max(12, Math.min(window.innerWidth - 320, rect.left))}px`;
       });
 
-      document.getElementById('rich-text-bar').addEventListener('mousedown', (e) => {
+      document.getElementById('rich-text-bar')?.addEventListener('mousedown', (e) => {
         e.preventDefault();
         const btn = e.target.closest('button');
         if (!btn) return;
@@ -1601,18 +1601,18 @@
       };
 
       // Inspector Slider Live Labels
-      document.getElementById('insp-width').addEventListener('input', (e) => {
+      document.getElementById('insp-width')?.addEventListener('input', (e) => {
         document.getElementById('insp-width-val').textContent = `${e.target.value}%`;
       });
-      document.getElementById('insp-height').addEventListener('input', (e) => {
+      document.getElementById('insp-height')?.addEventListener('input', (e) => {
         document.getElementById('insp-height-val').textContent = Number(e.target.value) > 0 ? `${e.target.value}px` : 'Auto';
       });
-      document.getElementById('insp-offset-x').addEventListener('input', (e) => {
+      document.getElementById('insp-offset-x')?.addEventListener('input', (e) => {
         document.getElementById('insp-offset-x-val').textContent = `${e.target.value}px`;
       });
 
       // Handle Local Image Upload in Inspector
-      document.getElementById('insp-img-file').addEventListener('change', (e) => {
+      document.getElementById('insp-img-file')?.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1623,7 +1623,7 @@
       });
 
       // Apply Inspector Changes
-      document.getElementById('btn-apply-inspector').addEventListener('click', () => {
+      document.getElementById('btn-apply-inspector')?.addEventListener('click', () => {
         const blk = state.blocks.find((b) => b.id === inspectingBlockId);
         if (!blk) return;
 
@@ -1654,26 +1654,26 @@
       });
 
       // Top Toolbar Buttons
-      document.getElementById('btn-toggle-mode').addEventListener('click', () => {
+      document.getElementById('btn-toggle-mode')?.addEventListener('click', () => {
         syncEditableFieldsToState();
         isEditMode = !isEditMode;
         renderPage();
       });
 
-      document.getElementById('floating-exit-preview').addEventListener('click', () => {
+      document.getElementById('floating-exit-preview')?.addEventListener('click', () => {
         isEditMode = true;
         renderPage();
       });
 
-      document.getElementById('btn-save-page').addEventListener('click', () => {
+      document.getElementById('btn-save-page')?.addEventListener('click', () => {
         saveStateToStorage(true);
       });
 
-      document.getElementById('btn-open-form-settings').addEventListener('click', () => {
+      document.getElementById('btn-open-form-settings')?.addEventListener('click', () => {
         window.funnelApp.openFormSettings();
       });
 
-      document.getElementById('btn-save-form-settings').addEventListener('click', () => {
+      document.getElementById('btn-save-form-settings')?.addEventListener('click', () => {
         state.formConfig.receiverEmail = document.getElementById('cfg-receiver-email').value.trim();
         state.formConfig.webhookUrl = document.getElementById('cfg-webhook-url').value.trim();
         state.formConfig.thankYouTitle = document.getElementById('cfg-thankyou-title').value.trim() || DEFAULT_STATE.formConfig.thankYouTitle;
@@ -1684,7 +1684,7 @@
       });
 
       // Leads Inbox Viewer
-      document.getElementById('btn-open-inbox').addEventListener('click', () => {
+      document.getElementById('btn-open-inbox')?.addEventListener('click', () => {
         const listEl = document.getElementById('leads-list-container');
         const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
         if (leads.length === 0) {
@@ -1707,7 +1707,7 @@
         document.getElementById('modal-leads-inbox').classList.remove('hidden');
       });
 
-      document.getElementById('btn-clear-leads').addEventListener('click', () => {
+      document.getElementById('btn-clear-leads')?.addEventListener('click', () => {
         localStorage.removeItem(LEADS_KEY);
         updateLeadsBadge();
         window.funnelApp.closeModals();
@@ -1715,7 +1715,7 @@
       });
 
       // Reset Page to Default
-      document.getElementById('btn-reset-page').addEventListener('click', () => {
+      document.getElementById('btn-reset-page')?.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY);
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         renderPage();
@@ -1723,7 +1723,7 @@
       });
 
       // Export Clean Standalone Live HTML File
-      document.getElementById('btn-export-html').addEventListener('click', () => {
+      document.getElementById('btn-export-html')?.addEventListener('click', () => {
         syncEditableFieldsToState();
         const wasEditMode = isEditMode;
         isEditMode = false;
